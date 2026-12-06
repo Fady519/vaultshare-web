@@ -4,14 +4,14 @@
 
 **End-to-End Encrypted Zero-Knowledge File Collaboration Platform**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-vaultshare.runasp.net-16a34a?style=flat-square)](https://vaultshare.runasp.net)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-vaultshare.runasp.net-0d9488?style=flat-square)](https://vaultshare.runasp.net)
 [![ASP.NET Core 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet&logoColor=white)](vaultshare-backend)
-[![React 18](https://img.shields.io/badge/React-18.3-111114?style=flat-square&logo=react&logoColor=61DAFB)](vaultshare-web-main)
+[![React 18](https://img.shields.io/badge/React-18.3-141a24?style=flat-square&logo=react&logoColor=61DAFB)](vaultshare-web-main)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white)](vaultshare-web-main)
-[![Three.js](https://img.shields.io/badge/Three.js-PBR%203D-09090b?style=flat-square&logo=threedotjs&logoColor=white)](vaultshare-web-main/src/components/VaultEmblem3D)
-[![Zero-Knowledge](https://img.shields.io/badge/Crypto-AES--256--GCM%20%7C%20RSA--4096%20%7C%20Argon2id-22c55e?style=flat-square)](#cryptographic-trust-boundary)
+[![Three.js](https://img.shields.io/badge/Three.js-PBR%203D-6366f1?style=flat-square&logo=threedotjs&logoColor=white)](vaultshare-web-main/src/components/VaultEmblem3D)
+[![Zero-Knowledge](https://img.shields.io/badge/Crypto-AES--256--GCM%20%7C%20RSA--4096%20%7C%20Argon2id-2dd4bf?style=flat-square)](#cryptographic-trust-boundary)
 
-*Files leave the browser already unreadable. The server stores only ciphertext, per-recipient wrapped keys, and a tamper-evident SHA-256 audit chain.*
+*Files leave your browser already unreadable. The server stores only ciphertext, per-recipient wrapped keys, and a tamper-evident SHA-256 audit chain.*
 
 </div>
 
@@ -21,15 +21,16 @@
 
 **VaultShare** is a zero-knowledge encrypted file collaboration and governance platform engineered for organizations that require both **strict client-side confidentiality** and **enterprise administrative visibility**.
 
-Every file chunk, filename, and version note is encrypted inside the user's browser tab via the WebCrypto API before transmission. Administrators retain real-time oversight over accounts, sessions, quotas, MFA compliance, and cryptographic audit logs—without ever possessing the mathematical ability to decrypt user content.
+Every file chunk, filename, and version note is encrypted inside the user's browser tab via the WebCrypto API before transmission. Administrators retain real-time oversight over accounts, sessions, quotas, MFA compliance, and cryptographic audit logs — without ever possessing the mathematical ability to decrypt user content.
 
-### Highlights
+### Key Highlights
 
-- **Client-Side Zero-Knowledge Crypto** — Chunked **AES-256-GCM** file encryption with AAD binding, per-recipient **RSA-4096-OAEP** key wrapping, **Argon2id** (`64 MiB`) Web Worker key derivation, and **BIP-39 12-word** client recovery kits.
-- **Enterprise UI & Interactive 3D** — True Carbon Dark (`#09090b`) and Crisp Alabaster Light (`#f7f8fa`) theme system built with `Plus Jakarta Sans` + `JetBrains Mono`, paired with a lazy-loaded PBR Three.js **Shield-V 3D sculpture** featuring procedural brushed titanium textures and real-time drag/hover physics.
-- **Admin Command Center & Governance** — Real-time KPI telemetry, activity charts, storage distribution, active device session revocation, and an append-only **SHA-256 hash-chained audit log** with client-side tamper verification.
-- **Strong Identity & Step-Up Auth** — TOTP authenticator apps, WebAuthn/FIDO2 security keys & passkeys, rotating refresh token families, idle memory key wipe, and per-action step-up verification for sensitive operations.
-- **Flexible Deployment** — Supports SQL Server 2022 or embedded WAL SQLite, S3-compatible object storage or capability-signed local storage, and live MailKit SMTP delivery.
+- **Client-Side Zero-Knowledge Crypto** — Chunked **AES-256-GCM** (4 MiB streaming chunks with AAD binding), per-recipient **RSA-4096-OAEP** key wrapping, **Argon2id** (`64 MiB`) Web Worker key derivation, and **BIP-39 12-word** client recovery kits.
+- **All-Format In-Tab Preview** — Decrypt and preview **PDFs, Images, MP4/WebM Videos, Audio, CSV/TSV Tables, JSON, Source Code, and ZIP Archives** directly from browser RAM without writing plaintext to disk.
+- **Modern Design System & Interactive 3D** — Soft Slate-Navy Dark (`#141a24`) and Bright Mist Light (`#f5f7fc`) themes with an Indigo/Teal brand palette (`Plus Jakarta Sans` + `JetBrains Mono`) and a lazy-loaded PBR Three.js **Shield-V 3D emblem**.
+- **Admin Command Center & Governance** — Vibrant live KPI sparkline cards, 14-day multi-series activity telemetry, per-vault storage donut chart, instant session revocation, and an append-only **SHA-256 hash-chained audit log** verified client-side.
+- **Strong Identity & Step-Up Auth** — TOTP authenticator apps, WebAuthn/FIDO2 security keys & passkeys, rotating refresh token families, idle memory key wipe, and anti-account enumeration.
+- **Zero-Friction Deployment** — Runs locally with one command (`run.cmd` / `./run.sh`) using SQLite + local storage, or in production with SQL Server 2022, S3-compatible object storage, MailKit SMTP, and Docker.
 
 ---
 
@@ -64,6 +65,17 @@ flowchart LR
 
 ---
 
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18 · TypeScript 5.6 · Vite 6 · React Router 7 · TanStack Query · Zustand · CSS Modules · Three.js |
+| **Client Cryptography** | Web Crypto API (`AES-256-GCM`, `RSA-OAEP-4096`, `SHA-256`) · `hash-wasm` (`Argon2id` in Web Worker) · `@scure/bip39` · `@simplewebauthn/browser` |
+| **Backend** | ASP.NET Core 10 Minimal API · Clean Architecture · Entity Framework Core 10 (SQL Server 2022 / SQLite) · MailKit SMTP |
+| **Storage & DevOps** | S3-compatible Object Storage / Signed Local Store · Docker Multi-Stage Build · GitHub Actions CI |
+
+---
+
 ## Repository Structure
 
 ```text
@@ -74,89 +86,75 @@ flowchart LR
 │       ├── api/                # Typed HTTP client & TanStack Query hooks
 │       ├── components/         # Design system primitives + PBR VaultEmblem3D
 │       ├── crypto/             # Isolated WebCrypto & Argon2id Web Worker engine
-│       ├── features/           # Auth, Vaults, Files, Sharing, Settings, Admin Command Center
+│       ├── features/           # Auth, Vaults, Files, Sharing, Settings, Admin Dashboard
 │       ├── layouts/            # AppShell, AuthSplit, PublicLayout, StepCard
-│       └── styles/             # True Dark / Crisp Light tokens, typography & base styles
+│       └── styles/             # Soft Slate Dark / Bright Mist Light tokens & base styles
 ├── vaultshare-backend/         # ASP.NET Core 10 Clean Architecture API
 │   ├── src/
 │   │   ├── VaultShare.Domain/          # Persistence-agnostic entities & policy invariants
 │   │   ├── VaultShare.Application/     # Identity, file protocol, collaboration & sharing use cases
 │   │   ├── VaultShare.Infrastructure/  # EF Core, S3/FileSystem storage, audit signer & MailKit worker
-│   │   └── VaultShare.Api/             # Minimal API endpoints, security headers & host bootstrap
+│   │   └── VaultShare.Api/             # Minimal API endpoints, strict CSP & host bootstrap
 │   ├── docs/                   # OpenAPI spec, route manifest, SQL migrations & operations runbook
 │   └── scripts/                # Development bootstrap, audit verifier & free-hosting publisher
+├── run.cmd / run.ps1 / run.sh  # One-command local launcher (Windows / macOS / Linux)
 ├── Dockerfile                  # Unified multi-stage container (React SPA + ASP.NET Core 10)
-└── .github/workflows/          # On-demand build, lint & audit workflow
+└── .github/workflows/          # Build, lint & audit workflow
 ```
 
 ---
 
-## Run it on your machine (one command)
+## Run It Locally (One Command)
 
-You only need two free tools. Install them once, then open a **new** terminal:
+You only need two free tools installed (open a **new** terminal after installing):
 
 | Tool | Download |
 | :--- | :--- |
 | **.NET 10 SDK** | https://dotnet.microsoft.com/download/dotnet/10.0 |
 | **Node.js 20+ (LTS)** | https://nodejs.org |
 
-No Docker, SQL Server or email server is needed: the local run uses an embedded SQLite database and a local folder for encrypted file storage.
+No Docker, SQL Server, or external email server is required — the local launcher runs with an embedded SQLite database and a local encrypted storage folder.
 
 ```bash
-git clone https://github.com/EzioHub/Project-Finally.git
-cd Project-Finally
+git clone https://github.com/Fady519/vaultshare-web.git
+cd vaultshare-web
 ```
 
 | Windows | macOS / Linux | What you get |
 | :--- | :--- | :--- |
-| double-click **`run.cmd`** | `./run.sh` | the full app (real backend) on **http://localhost:8080** |
-| `run.cmd -Mock` | `./run.sh --mock` | frontend only with demo data on **http://localhost:5173** (no backend) |
-| `run.cmd -Rebuild` | `./run.sh --rebuild` | force a fresh frontend build |
-| `run.cmd -Reset` | `./run.sh --reset` | wipe local accounts/files and start clean |
-
-The first start takes a minute or two (it installs packages and builds the frontend). After that it starts in seconds. Stop it with **Ctrl+C**.
+| Double-click **`run.cmd`** | `./run.sh` | Full app (real backend + frontend) on **http://localhost:8080** |
+| `run.cmd -Mock` | `./run.sh --mock` | Frontend only with demo data on **http://localhost:5173** |
+| `run.cmd -Rebuild` | `./run.sh --rebuild` | Force a fresh frontend build |
+| `run.cmd -Reset` | `./run.sh --reset` | Wipe local accounts/files and start fresh |
 
 **First time in the full app:**
+1. Click **Create account** — the **first verified account becomes the Admin**.
+2. Copy the verification code from the on-page *test sandbox inbox* box.
+3. Save your **12 recovery words** and finish **2FA** setup using any authenticator app.
 
-1. Click **Create account**. The **first account becomes the admin**.
-2. The email verification code appears on the page in a dashed *test inbox* box. Click **Use code**.
-3. Write down the 12 recovery words and continue.
-4. Two-factor setup: scan the QR code with any authenticator app on your phone (Google Authenticator, Microsoft Authenticator, Aegis, 1Password…) and type the 6-digit code.
-
-Your local data (database, encrypted files, generated keys) lives in `vaultshare-backend/src/VaultShare.Api/App_Data/` and is never committed.
-
-**Demo mode** (`-Mock` / `--mock`) needs no account setup: sign in with `jack@northgate.io` / `northgate-vault-2026` and use the dashed *mock authenticator* box for the 2FA code. Data resets when you reload.
-
-**Troubleshooting**
-
-- *"running scripts is disabled"*: use `run.cmd` (it bypasses the PowerShell policy for this script only).
-- *Port already in use*: `run.cmd -Port 8090` / `PORT=8090 ./run.sh`.
-- *`dotnet` or `node` not found*: install them from the links above and open a new terminal.
+**Demo mode** (`-Mock` / `--mock`) requires no setup: sign in with `jack@northgate.io` / `northgate-vault-2026` and click **Fill it in** on the mock authenticator box.
 
 ---
 
-## Manual setup (advanced)
+## Security & Secrets Policy
 
-### 1. Frontend (`vaultshare-web-main`)
+No secrets, passwords, private keys, certificates, or local databases are committed to this repository:
+- Local runtime keys, SQLite database, and encrypted blobs are auto-generated inside git-ignored `App_Data/` or `secrets/` folders.
+- Production SMTP credentials and host overrides are supplied exclusively via environment variables (`VAULTSHARE_SMTP_*`) or git-ignored `appsettings.Production.json` / `.env.local`.
 
-Requires **Node.js 22+**:
+---
 
+## Manual Setup & Production Publishing
+
+### Frontend (`vaultshare-web-main`)
 ```bash
 cd vaultshare-web-main
 npm ci
-npm run dev
+npm run dev       # development server
+npm run build     # production bundle (VITE_USE_MOCKS=false)
 ```
 
-Build for production against the real backend:
-
-```bash
-VITE_USE_MOCKS=false npm run build
-```
-
-### 2. Backend (`vaultshare-backend`)
-
-Requires **.NET 10 SDK**:
-
+### Backend (`vaultshare-backend`)
 ```bash
 cd vaultshare-backend
 dotnet restore VaultShare.slnx
@@ -164,15 +162,7 @@ dotnet build VaultShare.slnx -c Release --no-restore
 dotnet run --project src/VaultShare.Api
 ```
 
-For full local Docker stack (SQL Server + S3 Storage + TLS proxy), see [`vaultshare-backend/README.md`](vaultshare-backend/README.md).
-
-### 3. Single-Package Production Publishing
-
-Configure SMTP via environment variables (`VAULTSHARE_SMTP_HOST`, `VAULTSHARE_SMTP_PORT`, `VAULTSHARE_SMTP_SECURITY`, `VAULTSHARE_SMTP_USERNAME`, `VAULTSHARE_SMTP_PASSWORD`, `VAULTSHARE_SMTP_FROM`) and run:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "vaultshare-backend/scripts/Publish-FreeHosting.ps1"
-```
+For the full Docker stack (SQL Server + S3 Storage + TLS proxy), see [`vaultshare-backend/README.md`](vaultshare-backend/README.md).
 
 ---
 
@@ -180,8 +170,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "vaultshare-backend/scripts/
 
 | Role | Member |
 | :--- | :--- |
+| **Frontend Engineering & Client Cryptography UI (React + TypeScript)** | Fady Kaiser |
 | **Backend Architecture & Infrastructure (ASP.NET Core 10)** | Amir Wael |
-| **Frontend Engineering & Cryptography UI (React + TypeScript)** | Fady Kaiser |
 | **Application Security & Penetration Testing** | Ammar Hassan |
 
-*Higher Technological Institute (HTI) — Computer Science Graduation Project, 2026*
+*Higher Technological Institute (HTI) — 10th of Ramadan City · Computer Science Graduation Project, 2026*
