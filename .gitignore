@@ -34,6 +34,7 @@ vaultshare-web-main/.env.*.local
 *.pdf
 *.docx
 *.png
+!docs/screenshots/*.png
 *.jpg
 *.jpeg
 *.gif
